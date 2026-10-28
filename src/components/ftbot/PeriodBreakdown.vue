@@ -12,6 +12,9 @@ const hasWeekly = computed(
   () => botStore.activeBot?.botFeatures?.weeklyMonthlyStats || props.multiBotView,
 );
 
+// Relative profits of multiple bots can't be combined
+const multipleBotsSelected = computed(() => props.multiBotView && botStore.selectedBotCount > 1);
+
 const periodicBreakdownSelections = computed(() => {
   const vals = [{ value: TimeSummaryOptions.daily, text: 'Days' }];
   if (hasWeekly.value) {
@@ -127,18 +130,13 @@ watch(
       </USegmentedControl>
     </div>
 
-    <div
-      v-if="
-        !props.multiBotView ||
-        botStore.selectedBotCount <= 1 ||
-        settingsStore.timeProfitPreference !== 'rel_profit'
-      "
-    >
+    <div v-if="!multipleBotsSelected || settingsStore.timeProfitPreference !== 'rel_profit'">
       <TimePeriodChart
         v-if="selectedStats"
         :daily-stats="selectedStatsSorted"
         :show-title="false"
         :profit-col="settingsStore.timeProfitPreference"
+        :show-relative="!multipleBotsSelected"
       />
     </div>
     <div v-else class="flex items-center justify-center h-full w-full p-2">
