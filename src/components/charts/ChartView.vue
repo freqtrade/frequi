@@ -103,24 +103,40 @@ const exchange = ref<{
 });
 
 const markets = ref<Markets | null>(null);
-watch(
-  () => chartStore.useLiveData,
-  async () => {
-    if (botStore.activeBot.isWebserverMode && chartStore.useLiveData) {
-      const payload: MarketsPayload = {};
-      if (exchange.value.customExchange) {
-        payload.exchange = exchange.value.selectedExchange.exchange;
-        payload.trading_mode = exchange.value.selectedExchange.trade_mode.trading_mode;
-        payload.margin_mode = exchange.value.selectedExchange.trade_mode.margin_mode;
-      }
 
-      markets.value = await botStore.activeBot.getMarkets(payload);
+const marketsPayload = computed<MarketsPayload>(() => {
+  const payload: MarketsPayload = {};
+  if (exchange.value.customExchange) {
+    payload.exchange = exchange.value.selectedExchange.exchange;
+    payload.trading_mode = exchange.value.selectedExchange.trade_mode.trading_mode;
+    payload.margin_mode = exchange.value.selectedExchange.trade_mode.margin_mode;
+  }
+  return payload;
+});
+
+let marketsRequestId = 0;
+async function loadMarkets() {
+  if (!botStore.activeBot.isWebserverMode || !chartStore.useLiveData) {
+    return;
+  }
+  const requestId = ++marketsRequestId;
+  try {
+    const data = await botStore.activeBot.getMarkets(marketsPayload.value);
+    // Ignore responses from outdated requests (e.g. exchange switched while loading)
+    if (requestId === marketsRequestId) {
+      markets.value = data;
     }
-  },
-  {
-    immediate: true,
-  },
-);
+  } catch {
+    if (requestId === marketsRequestId) {
+      markets.value = null;
+    }
+  }
+}
+
+watchDebounced(() => [chartStore.useLiveData, JSON.stringify(marketsPayload.value)], loadMarkets, {
+  debounce: 300,
+  immediate: true,
+});
 </script>
 
 <template>
