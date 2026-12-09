@@ -13,8 +13,7 @@ const props = withDefaults(
     unmountOnHide: true,
   },
 );
-const open = defineModel('open', {
-  type: Boolean,
+const open = defineModel<boolean>('open', {
   default: false,
 });
 defineOptions({
