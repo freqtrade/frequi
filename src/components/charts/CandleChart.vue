@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { ChartSliderPosition, IndicatorConfig, PairHistory, PlotConfig, Trade } from '@/types';
 import { ChartType } from '@/types';
+import { lastReportedPrice } from '@/utils/charts/lastReportedPrice';
 
 import ECharts from 'vue-echarts';
 
@@ -57,6 +58,7 @@ const props = defineProps<{
   dataset: PairHistory;
   heikinAshi: boolean;
   showMarkArea: boolean;
+  showLastReportedPrice?: boolean;
   useUTC: boolean;
   plotConfig: PlotConfig;
   theme: 'dark' | 'light';
@@ -110,6 +112,10 @@ const hasData = computed(() => {
 const filteredTrades = computed(() => {
   return props.trades.filter((item: Trade) => item.pair === pair.value);
 });
+
+const reportedPrice = computed(() =>
+  props.showLastReportedPrice ? lastReportedPrice(filteredTrades.value, pair.value) : undefined,
+);
 
 const chartTitle = computed(() => {
   return `${strategy.value} - ${pair.value} - ${timeframe.value}`;
@@ -240,6 +246,16 @@ function updateChart(initial = false) {
         name: 'Candles',
         type: 'candlestick',
         barWidth: '80%',
+        markLine: {
+          silent: true,
+          symbol: 'none',
+          label: { position: 'insideEndTop', formatter: '{b}: {c}' },
+          lineStyle: { type: 'dashed', color: props.theme === 'dark' ? '#93c5fd' : '#1d4ed8' },
+          data:
+            reportedPrice.value === undefined
+              ? []
+              : [{ name: 'Last reported price', yAxis: reportedPrice.value }],
+        },
         itemStyle: {
           color: upColor,
           color0: downColor,
@@ -733,7 +749,9 @@ watch([() => props.useUTC, () => props.theme, () => props.plotConfig], () =>
   initializeChartOptions(),
 );
 
-watch([() => props.dataset, () => props.heikinAshi, () => props.showMarkArea], () => updateChart());
+watch([() => props.dataset, () => props.heikinAshi, () => props.showMarkArea, reportedPrice], () =>
+  updateChart(),
+);
 
 watch(
   () => props.sliderPosition,

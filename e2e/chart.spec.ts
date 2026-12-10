@@ -39,6 +39,44 @@ test.describe('Chart', () => {
     await expect(page.locator('form').locator('#plotConfigSelect').nth(0)).toHaveText('default');
   });
 
+  test('Last reported price is opt-in and can be hidden again', async ({ page }) => {
+    await page.route('**/api/v1/status', (route) =>
+      route.fulfill({
+        json: [
+          {
+            trade_id: 1,
+            pair: 'BTC/USDT',
+            is_short: false,
+            amount: 0.01,
+            open_rate: 27495,
+            profit_ratio: 0,
+            profit_pct: 0,
+            is_open: true,
+            open_timestamp: 1683571440000,
+            close_timestamp: null,
+            current_rate: 27497,
+            stop_loss_abs: 27400,
+            orders: [],
+          },
+        ],
+      }),
+    );
+
+    await Promise.all([page.waitForResponse('**/api/v1/status'), page.goto('/graph')]);
+    const toggle = page.getByRole('checkbox', { name: 'Last reported price' });
+    const canvas = page.locator('.echarts canvas').first();
+    await expect(toggle).not.toBeChecked();
+    await expect(canvas).toBeVisible();
+    const image = () => canvas.evaluate((el: HTMLCanvasElement) => el.toDataURL());
+    await expect.poll(async () => (await image()).length).toBeGreaterThan(1000);
+    const withoutLine = await image();
+    await toggle.click();
+    await expect(toggle).toBeChecked();
+    await expect.poll(async () => (await image()) !== withoutLine).toBe(true);
+    await toggle.click();
+    await expect.poll(async () => (await image()) === withoutLine).toBe(true);
+  });
+
   test('Plot configurator', async ({ page }) => {
     await Promise.all([
       page.goto('/graph'),

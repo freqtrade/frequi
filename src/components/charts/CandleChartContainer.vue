@@ -43,6 +43,7 @@ const datasetColumns = computed(() =>
 
 const strategyName = computed(() => props.strategy || dataset.value?.strategy || '');
 
+const showLastReportedPrice = ref(false);
 const showPlotConfigModal = ref(false);
 function showConfigurator() {
   showPlotConfigModal.value = !showPlotConfigModal.value;
@@ -183,6 +184,15 @@ const singlePairSelection = computed({
             <span class="text-nowrap">Heikin Ashi</span>
           </BaseCheckbox>
 
+          <BaseCheckbox v-if="!historicView" v-model="showLastReportedPrice">
+            <span
+              class="text-nowrap"
+              title="Uses the bot's reported rate for an open trade. The rate may be cached."
+            >
+              Last reported price
+            </span>
+          </BaseCheckbox>
+
           <div class="me-0 md:me-1 flex grow">
             <PlotConfigSelect class="grow min-w-40"></PlotConfigSelect>
 
@@ -210,6 +220,7 @@ const singlePairSelection = computed({
           :historic-view="botStore.activeBot.isWebserverMode"
           :timeframe="timeframe"
           :trades="props.trades"
+          :show-last-reported-price="showLastReportedPrice && !historicView"
           :slider-position="props.sliderPosition"
           :is-single-pair-view="isSinglePairView"
           @refresh-data="refresh()"

@@ -11,6 +11,7 @@ const props = withDefaults(
     pair?: string;
     sliderPosition?: ChartSliderPosition;
     isSinglePairView?: boolean;
+    showLastReportedPrice?: boolean;
   }>(),
   {
     trades: () => [],
@@ -163,6 +164,7 @@ watch(
           v-if="hasDataset && dataset"
           :dataset="dataset"
           :trades="trades"
+          :show-last-reported-price="showLastReportedPrice && !historicView"
           :plot-config="plotStore.plotConfig"
           :heikin-ashi="settingsStore.useHeikinAshiCandles"
           :show-mark-area="settingsStore.showMarkArea"
