@@ -39,9 +39,11 @@ const props = withDefaults(
     dailyStats: TimeSummaryReturnValue;
     showTitle?: boolean;
     profitCol: TimeSummaryCols;
+    showRelative?: boolean;
   }>(),
   {
     showTitle: true,
+    showRelative: true,
   },
 );
 
@@ -140,6 +142,7 @@ const dailyChartOptions: ComputedRef<EChartsOption> = computed(() => {
         } else {
           relProfit = '-';
         }
+        const profit = props.showRelative ? `${absProfit} (${relProfit})` : absProfit;
 
         const tradeCount = data.trade_count ?? '-';
 
@@ -148,7 +151,7 @@ const dailyChartOptions: ComputedRef<EChartsOption> = computed(() => {
           <div style=">
             <div style="display: flex; justify-content: space-between;">
               <span>${params[0].marker} Profit:</span> <span style="margin-left: 2em">
-              <strong>${echartsFormat.encodeHTML(absProfit)} (${echartsFormat.encodeHTML(relProfit)})</strong></span>
+              <strong>${echartsFormat.encodeHTML(profit)}</strong></span>
             </div>
             <div style="display: flex; justify-content: space-between;">
               <span>${params[1].marker} Trade count:</span>
