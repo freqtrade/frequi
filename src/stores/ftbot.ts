@@ -749,7 +749,7 @@ export function createBotSubStore(botId: string, botName: string) {
       try {
         const data = await api<WalletHistory>('/historic_balance');
         if (data) {
-          data.botName = storeBotName.value;
+          data.botName = uiBotName.value;
         }
         balanceHistory.value = data;
       } catch (err) {
