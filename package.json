@@ -19,7 +19,7 @@
   "dependencies": {
     "@internationalized/date": "^3.12.4",
     "@noction/vue-draggable-grid": "1.9.16",
-    "@nuxt/ui": "^4.13.1",
+    "@nuxt/ui": "^4.13.2",
     "@tanstack/vue-table": "^8.21.3",
     "@vueuse/core": "^15.1.0",
     "@vueuse/integrations": "^15.1.0",
@@ -34,8 +34,8 @@
     "reka-ui": "^2.12.0",
     "sortablejs": "^1.15.7",
     "vue": "^3.5.47",
-    "vue-echarts": "^8.3.2",
-    "vue-router": "^5.6.1"
+    "vue-echarts": "^8.4.0",
+    "vue-router": "^5.7.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -64,5 +64,5 @@
     "vitest": "^5.1.2",
     "vue-tsc": "^3.4.1"
   },
-  "packageManager": "pnpm@12.28.0+sha512.1dbe73bc3b975a92803cb58b5e65e761ac22e60990e6bc5b5d89b73df616eec74aaee5f83290ddd628fec2988fe869fbfb88117f68a2c86c5d125bdab7321369"
+  "packageManager": "pnpm@12.29.0+sha512.deae9ae2928a517c74b622f46829a861265c024d8a26f0900d551a894f026951b8c3a8bfa09cccda152d354adae29fdea33667f67ad6b19c079450a5239a2871"
 }
