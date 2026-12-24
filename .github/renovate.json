@@ -9,7 +9,7 @@
   ],
   "lockFileMaintenance": {
     "schedule": [
-      "* 0-5 * * 4"
+      "* 9-13 * * 3"
     ]
   },
   "packageRules": [
