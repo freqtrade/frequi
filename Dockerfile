@@ -1,4 +1,4 @@
-FROM node:26.14.0-alpine AS ui-builder
+FROM node:26.15.1-alpine AS ui-builder
 
 RUN mkdir /app \
     && corepack enable
