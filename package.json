@@ -19,7 +19,7 @@
   "dependencies": {
     "@internationalized/date": "^3.12.4",
     "@noction/vue-draggable-grid": "1.9.16",
-    "@nuxt/ui": "^4.13.2",
+    "@nuxt/ui": "^4.13.3",
     "@tanstack/vue-table": "^8.21.3",
     "@vueuse/core": "^15.1.0",
     "@vueuse/integrations": "^15.1.0",
@@ -29,13 +29,13 @@
     "echarts": "^6.1.0",
     "humanize-duration": "^3.36.1",
     "ofetch": "^1.5.1",
-    "pinia": "4.1.0",
+    "pinia": "4.1.1",
     "pinia-plugin-persistedstate": "^4.7.1",
     "reka-ui": "^2.12.0",
     "sortablejs": "^1.15.7",
-    "vue": "^3.5.47",
+    "vue": "^3.5.48",
     "vue-echarts": "^8.4.0",
-    "vue-router": "^5.7.1"
+    "vue-router": "^5.7.6"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -64,5 +64,5 @@
     "vitest": "^5.1.2",
     "vue-tsc": "^3.4.2"
   },
-  "packageManager": "pnpm@12.29.0+sha512.deae9ae2928a517c74b622f46829a861265c024d8a26f0900d551a894f026951b8c3a8bfa09cccda152d354adae29fdea33667f67ad6b19c079450a5239a2871"
+  "packageManager": "pnpm@12.30.1+sha512.d097715d3b7b03933428fe0674dbcebd8feba73d08a05d9e0280138846b4aefecf56d8bf809fca0cd7e7362f28e16cb5fdd5fcd9effd5b44269da9895d4ac7a9"
 }
