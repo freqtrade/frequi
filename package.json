@@ -56,7 +56,6 @@
     "globals": "^17.15.1",
     "happy-dom": "^21.0.4",
     "prettier": "^3.10.3",
-    "sass-embedded": "^1.109.0",
     "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3",
     "unplugin-icons": "^24.0.1",
