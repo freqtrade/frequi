@@ -197,7 +197,7 @@ if (pairlistStore.whitelist.length > 0) {
   </div>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .empty:after {
   content: 'Drag pairlist here';
   position: absolute;
