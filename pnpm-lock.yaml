@@ -188,7 +188,7 @@ overrides:
   nanoid@3: ^3.3.20
   postcss@8: ^8.5.35
   minimatch@>=10 <11.0.10: ^11.0.27
-  glob@13: ^15.0.12
+  glob@13: ^15.0.15
 
 importers:
 
@@ -2036,8 +2036,8 @@ packages:
     resolution: {integrity: sha512-XxwI8EOhVQgWp6iDL+3b0r86f4d6AX6zSU55HfB4ydCEuXLXc5FcYeOu+nnGftS4TEju/11rt4KJPTMgbfmv4A==}
     engines: {node: '>=10.13.0'}
 
-  glob@15.0.12:
-    resolution: {integrity: sha512-Ahx4V6mD0SUirAdkdd/PyxUIsoO0GOJH2gdqqkd6/X/6dGVay2G64j9V3hcFMRFEhCPLdXE3UXjV6dmDaWfi6w==}
+  glob@15.0.15:
+    resolution: {integrity: sha512-pCsvw1D5SH+xXpdQlJvTeWpC7KaiRK0B5odOKqhtRa5UgOOWlsfdT62vjwNqALiNhRpsy9EY9WhlkTmdtE2lZg==}
     engines: {node: 20 || >=22}
 
   globals@17.15.1:
@@ -2423,8 +2423,8 @@ packages:
     resolution: {integrity: sha512-ojmeN0qd+y0jszEtoY48r0Peq5dwMEkIlCOu6Q5f41lfkswXuKtYrhgoTpLnyIcHm24Uhqx+5Tqm2InSwLhE6Q==}
     engines: {node: '>=8'}
 
-  path-scurry@4.1.5:
-    resolution: {integrity: sha512-yVN2n74Tx+DidAeKDI3u4qjpzNdlbCKQOYZD9pXJ1AD2FiT/ND3t6Mgvh+bMob/wmJMvY3W2dxHHA39EYmx0NA==}
+  path-scurry@4.1.6:
+    resolution: {integrity: sha512-s/ShmLvkGuw2IJ86bTLN+/CdttmMGWtmRjpgeaWCgisossA+iAxvIGuwaQvmTjNap7GXDgoN6Dan+X9G7z8I1g==}
     engines: {node: 20 || >=22}
 
   pathe@2.0.3:
@@ -4984,10 +4984,10 @@ snapshots:
     dependencies:
       is-glob: 4.0.3
 
-  glob@15.0.12:
+  glob@15.0.15:
     dependencies:
       minimatch: 11.0.27
-      path-scurry: 4.1.5
+      path-scurry: 4.1.6
 
   globals@17.15.1: {}
 
@@ -5071,7 +5071,7 @@ snapshots:
     dependencies:
       config-chain: 1.1.13
       editorconfig: 3.0.2
-      glob: 15.0.12
+      glob: 15.0.15
       js-cookie: 3.0.8
       nopt: 10.0.1
 
@@ -5324,7 +5324,7 @@ snapshots:
 
   path-key@3.1.1: {}
 
-  path-scurry@4.1.5: {}
+  path-scurry@4.1.6: {}
 
   pathe@2.0.3: {}
 
